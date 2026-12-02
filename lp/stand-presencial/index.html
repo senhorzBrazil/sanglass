@@ -54,12 +54,26 @@
   .field.erro { border-color: #dc2626; }
   .shadow-panel { box-shadow: var(--shadow-panel); }
 }
+/* Logo em looping: entra flutuando e um reflexo de vidro passa sobre ela */
+.logo-anim { position: relative; display: inline-block; line-height: 0; animation: logo-float 4.8s ease-in-out infinite; }
+.logo-anim img { display: block; }
+.logo-anim::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / .95) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  -webkit-mask: url('img/san-glass-logo.png') center / 100% 100% no-repeat;
+          mask: url('img/san-glass-logo.png') center / 100% 100% no-repeat;
+  animation: logo-brilho 3.2s ease-in-out infinite;
+}
+@keyframes logo-brilho { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+@keyframes logo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .logo-anim, .logo-anim::after { animation: none; } }
 </style>
 </head>
 <body>
 <main class="stage flex min-h-dvh flex-col items-center justify-center px-4 py-8">
 
-  <img src="img/san-glass-logo.png" alt="San Glass Engenharia" width="320" height="104" class="mb-6 h-14 w-auto sm:h-16">
+  <div class="logo-anim mb-6"><img src="img/san-glass-logo.png" alt="San Glass Engenharia" width="320" height="104" class="h-14 w-auto sm:h-16"></div>
 
   <div class="w-full max-w-lg rounded-md bg-background p-6 shadow-panel sm:p-8">
 
