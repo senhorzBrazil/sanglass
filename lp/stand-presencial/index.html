@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Cadastro no Stand | San Glass Engenharia</title>
+<meta name="description" content="Deixe seu contato no stand da San Glass Engenharia e receba o atendimento da nossa equipe.">
+<link rel="icon" href="img/favicon.png">
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','189231429083433');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=189231429083433&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Manrope:wght@400;500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --radius-xs: .125rem;
+  --color-background: oklch(100% 0 0);
+  --color-foreground: oklch(22% .045 258);
+  --color-brand: oklch(19% .055 263);
+  --color-brand-foreground: oklch(97% .006 250);
+  --color-glass: oklch(82% .055 220);
+  --color-muted: oklch(96.2% .006 247);
+  --color-muted-foreground: oklch(50% .03 257);
+  --color-accent: oklch(62% .115 246);
+  --color-accent-foreground: oklch(99% .003 250);
+  --color-border: oklch(90% .012 255);
+}
+:root {
+  color-scheme: light only;
+  --shadow-panel: 0 30px 70px -30px oklch(10% .04 263 / .75);
+}
+@layer base {
+  html, body { background-color: var(--color-brand); }
+  body { color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: -.02em; }
+}
+@layer utilities {
+  .stage {
+    background-image:
+      linear-gradient(160deg, oklch(19% .055 263 / .93) 0%, oklch(19% .055 263 / .84) 55%, oklch(30% .09 255 / .78) 100%),
+      url('img/villalobos-noite-aerea.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .eyebrow { font-family: var(--font-display); letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 600; }
+  .field { @apply mt-1.5 w-full rounded-xs border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent; }
+  .field.erro { border-color: #dc2626; }
+  .shadow-panel { box-shadow: var(--shadow-panel); }
+}
+</style>
+</head>
+<body>
+<main class="stage flex min-h-dvh flex-col items-center justify-center px-4 py-8">
+
+  <img src="img/san-glass-logo.png" alt="San Glass Engenharia" width="320" height="104" class="mb-6 h-14 w-auto sm:h-16">
+
+  <div class="w-full max-w-lg rounded-md bg-background p-6 shadow-panel sm:p-8">
+
+    <!-- Formulário -->
+    <div id="etapa-form">
+      <p class="eyebrow text-accent">Stand San Glass</p>
+      <h1 class="mt-2 text-2xl font-bold leading-tight sm:text-[1.7rem]">Deixe seu contato e receba seu orçamento</h1>
+      <p class="mt-2 text-sm text-muted-foreground">Nossa equipe fala com você pelo WhatsApp.</p>
+
+      <form id="form-stand" novalidate class="mt-6 space-y-4">
+        <div>
+          <label class="text-sm font-semibold" for="nome">Nome*</label>
+          <input id="nome" name="nome" class="field" maxlength="80" placeholder="Nome e sobrenome" autocomplete="name">
+        </div>
+        <div>
+          <label class="text-sm font-semibold" for="telefone">WhatsApp*</label>
+          <input id="telefone" name="telefone" class="field" type="tel" inputmode="numeric" maxlength="15" placeholder="(11) 99999-9999" autocomplete="tel">
+        </div>
+        <div>
+          <label class="text-sm font-semibold" for="perfil">Você é*</label>
+          <select id="perfil" name="perfil" class="field">
+            <option value="" selected>Selecione</option>
+            <option value="Cliente final (residência)">Cliente final (residência)</option>
+            <option value="Condomínio / Síndico">Condomínio / Síndico</option>
+            <option value="Arquiteto(a)">Arquiteto(a)</option>
+            <option value="Engenheiro(a)">Engenheiro(a)</option>
+            <option value="Construtora / Incorporadora">Construtora / Incorporadora</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold" for="solucao">Interesse</label>
+          <select id="solucao" name="solucao" class="field">
+            <option value="" selected>Opcional</option>
+            <option value="Envidraçamento de sacada">Envidraçamento de sacada</option>
+            <option value="Cobertura de vidro">Cobertura de vidro</option>
+            <option value="Guarda-corpo">Guarda-corpo</option>
+            <option value="Fachada / Pele de vidro">Fachada / Pele de vidro</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold" for="empresa">Empresa</label>
+          <input id="empresa" name="empresa" class="field" maxlength="100" placeholder="Opcional">
+        </div>
+        <p id="msg-erro" class="hidden text-sm font-semibold text-red-600">Preencha nome, WhatsApp e perfil.</p>
+        <button id="btn-enviar" type="submit" class="w-full cursor-pointer rounded-xs bg-accent px-6 py-4 text-base font-semibold text-accent-foreground transition-all hover:brightness-110 disabled:opacity-60">Enviar meu contato →</button>
+        <p class="text-center text-xs text-muted-foreground">Seus dados são usados apenas para o atendimento comercial.</p>
+      </form>
+    </div>
+
+    <!-- Confirmação -->
+    <div id="etapa-ok" class="hidden py-6 text-center">
+      <svg class="mx-auto h-16 w-16 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <h2 class="mt-4 text-2xl font-bold">Obrigado, <span id="ok-nome">tudo certo</span>!</h2>
+      <p class="mt-2 text-muted-foreground">Recebemos seu contato. Nossa equipe vai falar com você pelo WhatsApp.</p>
+      <button id="btn-novo" type="button" class="mt-6 w-full cursor-pointer rounded-xs border border-border px-6 py-3.5 text-base font-semibold transition-colors hover:border-accent">Novo cadastro</button>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function(){
+var WEBHOOK_URL='https://hook.us2.make.com/a7tnd4qehguhnx3ikobokstu9fcbdxpx';
+var ORIGEM='Stand Presencial';
+var RESET_MS=8000; /* volta sozinho para o formulário (uso em tablet no stand) */
+
+/* Captura de UTM/clid (first-touch, persistida na sessão) */
+var TRACKING=(function(){
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'];
+  var data={};
+  try{data=JSON.parse(sessionStorage.getItem('sg_tracking')||'{}');}catch(e){}
+  var p=new URLSearchParams(location.search);
+  keys.forEach(function(k){var v=p.get(k);if(v)data[k]=v;});
+  try{sessionStorage.setItem('sg_tracking',JSON.stringify(data));}catch(e){}
+  return data;
+})();
+
+var form=document.getElementById('form-stand');
+var tel=document.getElementById('telefone');
+var btn=document.getElementById('btn-enviar');
+var boxForm=document.getElementById('etapa-form');
+var boxOk=document.getElementById('etapa-ok');
+var timer=null;
+
+function digits(s){return (s||'').replace(/\D/g,'');}
+/* Máscara; remove +55 do autopreenchimento sem perder dígitos */
+tel.addEventListener('input',function(){
+  var v=digits(tel.value);
+  if(v.length>11&&v.indexOf('55')===0)v=v.slice(2);
+  v=v.slice(0,11);
+  if(v.length>6){
+    tel.value=v.length>10?'('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7):'('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);
+  }else if(v.length>2){tel.value='('+v.slice(0,2)+') '+v.slice(2);}
+  else{tel.value=v;}
+});
+
+function mostrarForm(){
+  clearTimeout(timer);
+  form.reset();
+  form.querySelectorAll('.field').forEach(function(el){el.classList.remove('erro');});
+  document.getElementById('msg-erro').classList.add('hidden');
+  btn.disabled=false;btn.textContent='Enviar meu contato →';
+  boxOk.classList.add('hidden');boxForm.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+document.getElementById('btn-novo').addEventListener('click',mostrarForm);
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true;
+  var regras={
+    nome:function(v){return v.trim().length>=2;},
+    telefone:function(v){return digits(v).length>=10;},
+    perfil:function(v){return !!v;}
+  };
+  Object.keys(regras).forEach(function(n){
+    var el=form.querySelector('[name='+n+']');
+    var valido=regras[n](el.value);
+    el.classList.toggle('erro',!valido);
+    if(!valido)ok=false;
+  });
+  var msg=document.getElementById('msg-erro');
+  msg.textContent='Preencha nome, WhatsApp e perfil.';
+  msg.classList.toggle('hidden',ok);
+  if(!ok)return;
+
+  btn.disabled=true;btn.textContent='Enviando…';
+  var nome=form.nome.value.trim();
+  var payload=Object.assign({
+    nome:nome,
+    telefone:form.telefone.value.trim(),
+    empresa:form.empresa.value.trim(),
+    perfil:form.perfil.value,
+    solucao:form.solucao.value,
+    origem:ORIGEM,
+    pagina:location.pathname
+  },TRACKING);
+
+  function concluir(){
+    if(window.fbq)fbq('track','Lead',{content_name:ORIGEM,perfil:payload.perfil});
+    document.getElementById('ok-nome').textContent=nome.split(' ')[0];
+    boxForm.classList.add('hidden');boxOk.classList.remove('hidden');
+    timer=setTimeout(mostrarForm,RESET_MS);
+  }
+  fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
+    .then(concluir)
+    .catch(function(){
+      btn.disabled=false;btn.textContent='Enviar meu contato →';
+      var m=document.getElementById('msg-erro');
+      m.textContent='Não foi possível enviar. Confira a internet e tente de novo.';
+      m.classList.remove('hidden');
+    });
+});
+})();
+</script>
+</body>
+</html>
