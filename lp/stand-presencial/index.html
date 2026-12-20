@@ -78,20 +78,29 @@
   .painel .slide { transition: none; }
 }
 /* Cartões de interesse com foto */
-.tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .5rem; cursor: pointer;
-  outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s, transform .2s; }
-.tile input, .tile-outro input { position: absolute; opacity: 0; pointer-events: none; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, oklch(19% .055 263 / .85)); }
-.tile span { position: absolute; z-index: 1; left: .45rem; right: .35rem; bottom: .4rem; color: #fff; font-size: .72rem; font-weight: 600; line-height: 1.15; }
-.tile:hover img { transform: scale(1.06); }
-.tile:has(input:checked) { outline-color: var(--color-accent); }
-.tile:has(input:checked)::before { content: "✓"; position: absolute; z-index: 2; top: .35rem; right: .35rem; width: 1.3rem; height: 1.3rem;
-  border-radius: 999px; background: var(--color-accent); color: #fff; font-size: .75rem; font-weight: 700; display: grid; place-items: center; }
-.tile:has(input:focus-visible), .tile-outro:has(input:focus-visible) { outline-color: var(--color-accent); }
-.tile-outro { position: relative; display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; border: 1px solid var(--color-border);
-  border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; font-weight: 600; transition: border-color .2s, background .2s; }
-.tile-outro:has(input:checked) { border-color: var(--color-accent); background: oklch(62% .115 246 / .1); color: var(--color-accent); }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; }
+.tile { grid-column: span 2; position: relative; display: block; height: 8.5rem; overflow: hidden; border-radius: .75rem; cursor: pointer;
+  box-shadow: 0 0 0 0 transparent; transition: box-shadow .2s, transform .2s, opacity .25s, filter .25s; -webkit-tap-highlight-color: transparent; }
+.tile.largo { grid-column: span 3; height: 7.5rem; }
+@media (max-width: 400px) { .tile .nome { left: .55rem; right: .4rem; } }
+@media (min-width: 640px) { .tile { height: 9.5rem; } .tile.largo { height: 8rem; } .tile .nome { font-size: .95rem; } }
+.tile input { position: absolute; opacity: 0; pointer-events: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(19% .055 263 / .1) 30%, oklch(19% .055 263 / .88)); transition: background .25s; }
+.tile .nome { position: absolute; z-index: 1; left: .7rem; right: .6rem; bottom: .6rem; color: #fff; font-family: var(--font-display);
+  font-size: .82rem; font-weight: 600; line-height: 1.15; text-shadow: 0 1px 8px rgb(0 0 0 / .4); }
+.tile .marca { position: absolute; z-index: 2; top: .55rem; right: .55rem; width: 1.6rem; height: 1.6rem; border-radius: 999px;
+  border: 2px solid rgb(255 255 255 / .9); background: rgb(0 0 0 / .2); backdrop-filter: blur(4px); display: grid; place-items: center; transition: all .2s; }
+.tile .marca svg { width: .9rem; height: .9rem; opacity: 0; transform: scale(.5); transition: all .2s; }
+.tile:hover img { transform: scale(1.07); }
+.tile:active { transform: scale(.97); }
+.tile:has(input:checked) { box-shadow: 0 0 0 3px var(--color-background), 0 0 0 6px var(--color-accent), 0 14px 30px -12px oklch(52% .13 258 / .7); }
+.tile:has(input:checked)::after { background: linear-gradient(180deg, oklch(52% .13 258 / .15) 20%, oklch(30% .1 258 / .9)); }
+.tile:has(input:checked) .marca { background: var(--color-accent); border-color: var(--color-accent); }
+.tile:has(input:checked) .marca svg { opacity: 1; transform: none; }
+.tiles:has(input:checked) .tile:not(:has(input:checked)) { opacity: .55; filter: saturate(.6); }
+.tiles:has(input:checked) .tile:not(:has(input:checked)):hover { opacity: .85; }
+.tile:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--color-background), 0 0 0 6px var(--color-accent); }
 .cartao { box-shadow: 0 40px 90px -35px oklch(8% .04 263 / .85), 0 0 0 1px oklch(100% 0 0 / .06); }
 .btn-enviar { background: linear-gradient(135deg, oklch(64% .12 240), oklch(52% .13 258)); box-shadow: 0 12px 28px -12px oklch(52% .13 258 / .8); }
 /* Vinheta da logo San Glass em looping (recorte da vinheta escura dos Reels) */
@@ -161,13 +170,14 @@
         </div>
         <fieldset>
           <legend class="text-sm font-semibold">Interesse <span class="font-normal text-muted-foreground">(opcional)</span></legend>
-          <div class="mt-2 grid grid-cols-4 gap-2">
-            <label class="tile" data-slide="0"><input type="radio" name="solucao" value="Envidraçamento de sacada"><img src="img/painel-sacadas.jpg" alt="" loading="lazy"><span>Sacadas</span></label>
-            <label class="tile" data-slide="1"><input type="radio" name="solucao" value="Cobertura de vidro"><img src="img/painel-coberturas.jpg" alt="" loading="lazy"><span>Coberturas</span></label>
-            <label class="tile" data-slide="2"><input type="radio" name="solucao" value="Guarda-corpo"><img src="img/painel-guarda-corpo.jpg" alt="" loading="lazy"><span>Guarda-corpo</span></label>
-            <label class="tile" data-slide="3"><input type="radio" name="solucao" value="Fachada / Pele de vidro"><img src="img/painel-retrofit.jpg" alt="" loading="lazy"><span>Fachadas</span></label>
+          <div class="tiles mt-2.5">
+            <label class="tile" data-slide="0"><input type="radio" name="solucao" value="Envidraçamento de sacada"><img src="img/painel-sacadas.jpg" alt="" loading="lazy"><span class="nome">Sacadas</span><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+            <label class="tile" data-slide="1"><input type="radio" name="solucao" value="Cobertura de vidro"><img src="img/painel-coberturas.jpg" alt="" loading="lazy"><span class="nome">Cobertura</span><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+            <label class="tile" data-slide="2"><input type="radio" name="solucao" value="Guarda-corpo"><img src="img/painel-guarda-corpo.jpg" alt="" loading="lazy"><span class="nome">Guarda-corpo</span><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+            <label class="tile largo" data-slide="3"><input type="radio" name="solucao" value="Fachada / Pele de vidro"><img src="img/painel-retrofit.jpg" alt="" loading="lazy"><span class="nome">Fachadas e retrofit</span><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+            <label class="tile largo"><input type="radio" name="solucao" value="Outro"><img src="img/painel-outro.jpg" alt="" loading="lazy"><span class="nome">Outro projeto</span><span class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
           </div>
-          <label class="tile-outro mt-2"><input type="radio" name="solucao" value="Outro"><span>Outro</span></label>
+          <p id="tile-dica" class="mt-2 text-center text-xs text-muted-foreground">Toque para escolher</p>
         </fieldset>
         <div>
           <label class="text-sm font-semibold" for="empresa">Empresa</label>
@@ -214,9 +224,19 @@
   }
   painel.style.setProperty('--dur',DUR+'ms');
   barras.forEach(function(b,i){b.addEventListener('click',function(){ir(i);});});
-  document.querySelectorAll('.tile[data-slide]').forEach(function(t){
-    t.querySelector('input').addEventListener('change',function(){ir(+t.dataset.slide);});
+  var dica=document.getElementById('tile-dica');
+  function atualizaDica(){var c=document.querySelector('.tile input:checked');dica.textContent=c?'Toque de novo para desmarcar':'Toque para escolher';}
+  document.querySelectorAll('.tile').forEach(function(t){
+    var inp=t.querySelector('input'),marcado=false;
+    t.addEventListener('pointerdown',function(){marcado=inp.checked;});
+    t.addEventListener('click',function(e){
+      if(e.target!==inp)return;
+      if(marcado){inp.checked=false;marcado=false;}
+      else if(t.dataset.slide)ir(+t.dataset.slide);
+      atualizaDica();
+    });
   });
+  document.getElementById('form-stand').addEventListener('reset',function(){setTimeout(atualizaDica,0);});
   ir(0);
 })();
 </script>
