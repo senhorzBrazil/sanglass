@@ -50,26 +50,87 @@
     background-position: center;
   }
   .eyebrow { font-family: var(--font-display); letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 600; }
-  .field { @apply mt-1.5 w-full rounded-xs border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent; }
+  .field { @apply mt-1.5 w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent; }
   .field.erro { border-color: #dc2626; }
   .shadow-panel { box-shadow: var(--shadow-panel); }
 }
+/* Painel de fotos das soluções (crossfade + zoom lento) */
+.painel { overflow: hidden; background: var(--color-brand); }
+.painel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.painel .slide.ativo { opacity: 1; }
+.painel .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+.painel .slide.ativo img { animation: zoom-lento 7s ease-out forwards; }
+@keyframes zoom-lento { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.painel::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, oklch(19% .055 263 / .35) 0%, transparent 30%, transparent 50%, oklch(19% .055 263 / .9) 100%); }
+.painel .legenda { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 1.5rem 1.5rem 1.25rem; color: #fff; }
+.painel .legenda h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; font-size: clamp(1.5rem, 3.2vw, 2.6rem); text-shadow: 0 2px 18px rgb(0 0 0 / .35); }
+.painel .barras { display: flex; gap: .4rem; margin-top: 1rem; }
+.painel .barras button { flex: 1; height: 3px; border: 0; padding: 0; cursor: pointer; border-radius: 2px; background: rgb(255 255 255 / .3); overflow: hidden; position: relative; }
+.painel .barras button span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: #fff; }
+.painel .barras button.feito span { transform: scaleX(1); }
+.painel .barras button.ativo span { animation: progresso var(--dur, 5.5s) linear forwards; }
+@keyframes progresso { to { transform: scaleX(1); } }
+.troca { animation: sobe .7s ease both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .painel .slide.ativo img, .troca { animation: none; }
+  .painel .slide { transition: none; }
+}
+/* Cartões de interesse com foto */
+.tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .5rem; cursor: pointer;
+  outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s, transform .2s; }
+.tile input, .tile-outro input { position: absolute; opacity: 0; pointer-events: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, oklch(19% .055 263 / .85)); }
+.tile span { position: absolute; z-index: 1; left: .45rem; right: .35rem; bottom: .4rem; color: #fff; font-size: .72rem; font-weight: 600; line-height: 1.15; }
+.tile:hover img { transform: scale(1.06); }
+.tile:has(input:checked) { outline-color: var(--color-accent); }
+.tile:has(input:checked)::before { content: "✓"; position: absolute; z-index: 2; top: .35rem; right: .35rem; width: 1.3rem; height: 1.3rem;
+  border-radius: 999px; background: var(--color-accent); color: #fff; font-size: .75rem; font-weight: 700; display: grid; place-items: center; }
+.tile:has(input:focus-visible), .tile-outro:has(input:focus-visible) { outline-color: var(--color-accent); }
+.tile-outro { position: relative; display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; border: 1px solid var(--color-border);
+  border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; font-weight: 600; transition: border-color .2s, background .2s; }
+.tile-outro:has(input:checked) { border-color: var(--color-accent); background: oklch(62% .115 246 / .1); color: var(--color-accent); }
+.cartao { box-shadow: 0 40px 90px -35px oklch(8% .04 263 / .85), 0 0 0 1px oklch(100% 0 0 / .06); }
+.btn-enviar { background: linear-gradient(135deg, oklch(64% .12 240), oklch(52% .13 258)); box-shadow: 0 12px 28px -12px oklch(52% .13 258 / .8); }
 /* Vinheta da logo San Glass em looping (recorte da vinheta escura dos Reels) */
 .logo-loop {
-  display: block; width: min(340px, 78vw); aspect-ratio: 720 / 426; height: auto; object-fit: cover;
+  display: block; width: min(270px, 70vw); aspect-ratio: 720 / 426; height: auto; object-fit: cover;
   mix-blend-mode: lighten; /* o fundo do vídeo é preto: some e fica só a logo sobre a página */
 }
+@media (max-width: 1023px) { .logo-loop { width: min(250px, 62vw); } }
 </style>
 </head>
 <body>
-<main class="stage flex min-h-dvh flex-col items-center justify-center px-4 py-8">
+<div class="min-h-dvh lg:grid lg:grid-cols-[1.05fr_1fr]">
+
+<!-- Painel de fotos: soluções San Glass -->
+<section id="painel" class="painel relative h-[36dvh] min-h-[260px] lg:sticky lg:top-0 lg:self-start lg:h-dvh" aria-label="Soluções San Glass">
+  <figure class="slide ativo"><img src="img/painel-sacadas.jpg" alt="Sala de jantar com sacada envidraçada de frente para o mar" fetchpriority="high"></figure>
+  <figure class="slide"><img src="img/painel-coberturas.jpg" alt="Área gourmet com cobertura de vidro e estrutura metálica" loading="lazy"></figure>
+  <figure class="slide"><img src="img/painel-guarda-corpo.jpg" alt="Escada helicoidal com guarda-corpo de vidro curvo" loading="lazy"></figure>
+  <figure class="slide"><img src="img/painel-retrofit.jpg" alt="Edifício com fachada de vidro após retrofit" loading="lazy"></figure>
+  <div class="legenda">
+    <p class="eyebrow flex items-center gap-3 text-glass"><span>Soluções San Glass</span><span class="h-px w-8 bg-glass/50"></span><span id="painel-num">01 / 04</span></p>
+    <h2 id="painel-titulo" class="mt-2">Envidraçamento de sacadas</h2>
+    <div class="barras" role="tablist" aria-label="Escolher foto">
+      <button type="button" class="ativo" aria-label="Envidraçamento de sacadas"><span></span></button>
+      <button type="button" aria-label="Coberturas"><span></span></button>
+      <button type="button" aria-label="Guarda-corpo"><span></span></button>
+      <button type="button" aria-label="Retrofit e Engenharia"><span></span></button>
+    </div>
+  </div>
+</section>
+
+<main class="stage flex flex-col items-center justify-center px-4 py-8 lg:min-h-dvh lg:px-10">
 
   <video id="logo-vinheta" class="logo-loop mb-2" autoplay muted playsinline preload="auto" poster="img/logo-loop.jpg" aria-label="San Glass, conceito em vidros">
     <source src="img/logo-loop.webm" type="video/webm">
     <source src="img/logo-loop.mp4" type="video/mp4">
   </video>
 
-  <div class="w-full max-w-lg rounded-md bg-background p-6 shadow-panel sm:p-8">
+  <div class="cartao w-full max-w-lg rounded-xl bg-background p-6 sm:p-8">
 
     <!-- Formulário -->
     <div id="etapa-form">
@@ -98,23 +159,22 @@
             <option value="Outro">Outro</option>
           </select>
         </div>
-        <div>
-          <label class="text-sm font-semibold" for="solucao">Interesse</label>
-          <select id="solucao" name="solucao" class="field">
-            <option value="" selected>Opcional</option>
-            <option value="Envidraçamento de sacada">Envidraçamento de sacada</option>
-            <option value="Cobertura de vidro">Cobertura de vidro</option>
-            <option value="Guarda-corpo">Guarda-corpo</option>
-            <option value="Fachada / Pele de vidro">Fachada / Pele de vidro</option>
-            <option value="Outro">Outro</option>
-          </select>
-        </div>
+        <fieldset>
+          <legend class="text-sm font-semibold">Interesse <span class="font-normal text-muted-foreground">(opcional)</span></legend>
+          <div class="mt-2 grid grid-cols-4 gap-2">
+            <label class="tile" data-slide="0"><input type="radio" name="solucao" value="Envidraçamento de sacada"><img src="img/painel-sacadas.jpg" alt="" loading="lazy"><span>Sacadas</span></label>
+            <label class="tile" data-slide="1"><input type="radio" name="solucao" value="Cobertura de vidro"><img src="img/painel-coberturas.jpg" alt="" loading="lazy"><span>Coberturas</span></label>
+            <label class="tile" data-slide="2"><input type="radio" name="solucao" value="Guarda-corpo"><img src="img/painel-guarda-corpo.jpg" alt="" loading="lazy"><span>Guarda-corpo</span></label>
+            <label class="tile" data-slide="3"><input type="radio" name="solucao" value="Fachada / Pele de vidro"><img src="img/painel-retrofit.jpg" alt="" loading="lazy"><span>Fachadas</span></label>
+          </div>
+          <label class="tile-outro mt-2"><input type="radio" name="solucao" value="Outro"><span>Outro</span></label>
+        </fieldset>
         <div>
           <label class="text-sm font-semibold" for="empresa">Empresa</label>
           <input id="empresa" name="empresa" class="field" maxlength="100" placeholder="Opcional">
         </div>
         <p id="msg-erro" class="hidden text-sm font-semibold text-red-600">Preencha nome, WhatsApp e perfil.</p>
-        <button id="btn-enviar" type="submit" class="w-full cursor-pointer rounded-xs bg-accent px-6 py-4 text-base font-semibold text-accent-foreground transition-all hover:brightness-110 disabled:opacity-60">Enviar meu contato →</button>
+        <button id="btn-enviar" type="submit" class="btn-enviar w-full cursor-pointer rounded-lg px-6 py-4 text-base font-semibold text-accent-foreground transition-all hover:brightness-110 disabled:opacity-60">Enviar meu contato →</button>
         <p class="text-center text-xs text-muted-foreground">Seus dados são usados apenas para o atendimento comercial.</p>
       </form>
     </div>
@@ -124,12 +184,42 @@
       <svg class="mx-auto h-16 w-16 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
       <h2 class="mt-4 text-2xl font-bold">Obrigado, <span id="ok-nome">tudo certo</span>!</h2>
       <p class="mt-2 text-muted-foreground">Recebemos seu contato. Nossa equipe vai falar com você pelo WhatsApp.</p>
-      <button id="btn-novo" type="button" class="mt-6 w-full cursor-pointer rounded-xs border border-border px-6 py-3.5 text-base font-semibold transition-colors hover:border-accent">Novo cadastro</button>
+      <button id="btn-novo" type="button" class="mt-6 w-full cursor-pointer rounded-lg border border-border px-6 py-3.5 text-base font-semibold transition-colors hover:border-accent">Novo cadastro</button>
     </div>
 
   </div>
 </main>
+</div>
 
+<script>
+/* Painel de fotos: troca a cada 5,5 s; toque nas barras escolhe a foto */
+(function(){
+  var painel=document.getElementById('painel');if(!painel)return;
+  var slides=painel.querySelectorAll('.slide'),barras=painel.querySelectorAll('.barras button');
+  var titulo=document.getElementById('painel-titulo'),num=document.getElementById('painel-num'),primeira=true;
+  var nomes=['Envidraçamento de sacadas','Coberturas','Guarda-corpo','Retrofit e Engenharia'];
+  var atual=0,DUR=5500,t=null;
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ir(n){
+    atual=(n+slides.length)%slides.length;
+    slides.forEach(function(el,i){el.classList.toggle('ativo',i===atual);});
+    barras.forEach(function(b,i){
+      b.classList.remove('ativo');b.classList.toggle('feito',i<atual);
+      if(i===atual){void b.offsetWidth;b.classList.add('ativo');}
+    });
+    titulo.textContent=nomes[atual];num.textContent='0'+(atual+1)+' / 0'+slides.length;
+    if(!primeira){titulo.classList.remove('troca');void titulo.offsetWidth;titulo.classList.add('troca');}
+    primeira=false;
+    clearTimeout(t);if(!calmo)t=setTimeout(function(){ir(atual+1);},DUR);
+  }
+  painel.style.setProperty('--dur',DUR+'ms');
+  barras.forEach(function(b,i){b.addEventListener('click',function(){ir(i);});});
+  document.querySelectorAll('.tile[data-slide]').forEach(function(t){
+    t.querySelector('input').addEventListener('change',function(){ir(+t.dataset.slide);});
+  });
+  ir(0);
+})();
+</script>
 <script>
 /* Vinheta da logo: toca uma vez e fica parada na logo completa */
 (function(){
