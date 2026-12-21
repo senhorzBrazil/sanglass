@@ -108,6 +108,23 @@
   mix-blend-mode: lighten; /* o fundo do vídeo é preto: some e fica só a logo sobre a página */
 }
 @media (max-width: 1023px) { .logo-loop { width: min(250px, 62vw); } }
+/* Tablet / iPad em pé (640–1023): painel mais baixo, logo menor e cartões de interesse
+   mais baixos (4:3) para o formulário caber na tela com pouca rolagem */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .painel { height: 28dvh; min-height: 240px; }
+  .logo-loop { width: 200px; }
+  .tile { aspect-ratio: 4 / 3; }
+}
+/* iPad deitado e telas baixas no layout dividido: compacta logo, cartão e cartões */
+@media (min-width: 1024px) and (max-width: 1366px) and (max-height: 920px) {
+  .logo-loop { width: 170px; margin-bottom: 0; }
+  main.stage { padding-top: 1rem; padding-bottom: 1rem; }
+  .cartao { padding: 1.5rem; }
+  #form-stand { margin-top: 1rem; }
+  #form-stand > * + * { margin-top: .85rem; }
+  .tile { aspect-ratio: 4 / 3; }
+  .field { padding-top: .65rem; padding-bottom: .65rem; }
+}
 </style>
 </head>
 <body>
@@ -146,7 +163,7 @@
     <source src="img/logo-loop.mp4" type="video/mp4">
   </video>
 
-  <div class="cartao w-full max-w-xl rounded-xl bg-background p-6 sm:p-8">
+  <div class="cartao w-full max-w-xl rounded-xl md:max-w-2xl lg:max-w-xl bg-background p-6 sm:p-8">
 
     <!-- Formulário -->
     <div id="etapa-form">
@@ -155,13 +172,15 @@
       <p class="mt-2 text-sm text-muted-foreground">Nossa equipe fala com você pelo WhatsApp.</p>
 
       <form id="form-stand" novalidate class="mt-6 space-y-4">
-        <div>
-          <label class="text-sm font-semibold" for="nome">Nome*</label>
-          <input id="nome" name="nome" class="field" maxlength="80" placeholder="Nome e sobrenome" autocomplete="name">
-        </div>
-        <div>
-          <label class="text-sm font-semibold" for="telefone">WhatsApp*</label>
-          <input id="telefone" name="telefone" class="field" type="tel" inputmode="numeric" maxlength="15" placeholder="(11) 99999-9999" autocomplete="tel">
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-1 min-[1150px]:grid-cols-2">
+          <div>
+            <label class="text-sm font-semibold" for="nome">Nome*</label>
+            <input id="nome" name="nome" class="field" maxlength="80" placeholder="Nome e sobrenome" autocomplete="name">
+          </div>
+          <div>
+            <label class="text-sm font-semibold" for="telefone">WhatsApp*</label>
+            <input id="telefone" name="telefone" class="field" type="tel" inputmode="numeric" maxlength="15" placeholder="(11) 99999-9999" autocomplete="tel">
+          </div>
         </div>
         <div>
           <label class="text-sm font-semibold" for="perfil">Você é*</label>
