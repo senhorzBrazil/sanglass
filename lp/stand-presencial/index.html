@@ -290,7 +290,7 @@
 </script>
 <script>
 (function(){
-var WEBHOOK_URL='https://hook.us2.make.com/w17oxrasmciw0vk686ky5kkugyo6ug3l';
+var WEBHOOK_URL='/api/stand'; /* função em api/stand.js, repassa ao CRM */
 var ORIGEM='Stand Presencial';
 var RESET_MS=8000; /* volta sozinho para o formulário (uso em tablet no stand) */
 
@@ -311,6 +311,9 @@ var btn=document.getElementById('btn-enviar');
 var boxForm=document.getElementById('etapa-form');
 var boxOk=document.getElementById('etapa-ok');
 var timer=null;
+var envioId=novoId(); /* igual nas retentativas, para o CRM não duplicar o lead */
+
+function novoId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);}
 
 function digits(s){return (s||'').replace(/\D/g,'');}
 /* Máscara; remove +55 do autopreenchimento sem perder dígitos */
@@ -326,7 +329,7 @@ tel.addEventListener('input',function(){
 
 function mostrarForm(){
   clearTimeout(timer);
-  form.reset();
+  form.reset();envioId=novoId();
   form.querySelectorAll('.field').forEach(function(el){el.classList.remove('erro');});
   document.getElementById('msg-erro').classList.add('hidden');
   btn.disabled=false;btn.textContent='Enviar meu contato →';
@@ -362,8 +365,7 @@ form.addEventListener('submit',function(e){
     empresa:form.empresa.value.trim(),
     perfil:form.perfil.value,
     solucao:form.solucao.value,
-    origem:ORIGEM,
-    pagina:location.pathname
+    envio_id:envioId
   },TRACKING);
 
   function concluir(){
@@ -373,7 +375,7 @@ form.addEventListener('submit',function(e){
     timer=setTimeout(mostrarForm,RESET_MS);
   }
   fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true})
-    .then(concluir)
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);concluir();})
     .catch(function(){
       btn.disabled=false;btn.textContent='Enviar meu contato →';
       var m=document.getElementById('msg-erro');
