@@ -705,7 +705,7 @@ footer.site{background:#08203a;color:#a9c0d6;padding-block:54px 26px}
           </div>
           <div class="field">
             <label for="w-fone">WhatsApp <span class="req">*</span></label>
-            <input id="w-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="15" required>
+            <input id="w-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="20" required>
             <div class="err">Informe um WhatsApp válido.</div>
           </div>
         </div>
@@ -803,9 +803,11 @@ toggle.addEventListener('click', () => links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
 /* ---------- Phone mask (BR) ---------- */
+/* tira o +55 do preenchimento automático antes de limitar a 11 dígitos */
+function semDDI(s){ const d=(s||'').replace(/\D/g,''); return (d.length>11 && d.startsWith('55') ? d.slice(2) : d).slice(0,11); }
 function maskPhone(el){
   el.addEventListener('input', () => {
-    let v = el.value.replace(/\D/g,'').slice(0,11);
+    let v = semDDI(el.value);
     if(v.length > 6){
       el.value = v.length > 10
         ? `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`

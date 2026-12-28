@@ -602,7 +602,7 @@ footer.site{background:var(--ink);color:#93a8bd;padding-block:clamp(56px,7vw,80p
         <form id="quoteForm" novalidate>
           <div class="g2">
             <div class="field"><label for="q-nome">Nome*</label><input id="q-nome" name="nome" type="text" placeholder="Seu nome" required></div>
-            <div class="field"><label for="q-fone">WhatsApp*</label><input id="q-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="15" required></div>
+            <div class="field"><label for="q-fone">WhatsApp*</label><input id="q-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="20" required></div>
           </div>
           <div class="field"><label for="q-empresa">Empresa*</label><input id="q-empresa" name="empresa" type="text" placeholder="Construtora / incorporadora / escritório" required></div>
           <div class="g2">
@@ -691,7 +691,7 @@ footer.site{background:var(--ink);color:#93a8bd;padding-block:clamp(56px,7vw,80p
       <form id="modalForm" novalidate>
         <div class="g2">
           <div class="field"><label for="m-nome">Nome*</label><input id="m-nome" name="nome" type="text" placeholder="Seu nome" required></div>
-          <div class="field"><label for="m-fone">WhatsApp*</label><input id="m-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="15" required></div>
+          <div class="field"><label for="m-fone">WhatsApp*</label><input id="m-fone" name="telefone" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="20" required></div>
         </div>
         <div class="field"><label for="m-empresa">Empresa*</label><input id="m-empresa" name="empresa" type="text" placeholder="Construtora / incorporadora / escritório" required></div>
         <div class="field"><label for="m-perfil">Perfil*</label>
@@ -757,7 +757,9 @@ mt.addEventListener('click',()=>nl.classList.toggle('open'));
 nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
 
 /* phone mask */
-function mask(el){el.addEventListener('input',()=>{let v=el.value.replace(/\D/g,'').slice(0,11);
+/* tira o +55 do preenchimento automático antes de limitar a 11 dígitos */
+function semDDI(s){ const d=(s||'').replace(/\D/g,''); return (d.length>11 && d.startsWith('55') ? d.slice(2) : d).slice(0,11); }
+function mask(el){el.addEventListener('input',()=>{let v=semDDI(el.value);
   el.value=v.length>10?`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`:v.length>6?`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;});}
 document.querySelectorAll('input[type="tel"]').forEach(mask);
 

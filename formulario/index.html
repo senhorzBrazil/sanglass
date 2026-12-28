@@ -219,7 +219,7 @@ h1,h2{line-height:1.18;letter-spacing:-.01em;font-weight:800}
         <span class="eyebrow">Passo 2 de 6</span>
         <h2>Qual é o seu WhatsApp?</h2>
         <div class="field" data-field="telefone">
-          <input type="tel" id="telefone" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="15" autocomplete="tel">
+          <input type="tel" id="telefone" inputmode="numeric" placeholder="(11) 99999-9999" maxlength="20" autocomplete="tel">
           <div class="err">Informe um WhatsApp válido.</div>
         </div>
         <button type="button" class="btn btn-primary" data-next>Continuar →</button>
@@ -352,9 +352,11 @@ function next(){ if(current < steps.length - 1) goTo(current + 1); }
 function back(){ if(current > 0) goTo(current - 1); }
 
 /* ===== Phone mask ===== */
+/* tira o +55 do preenchimento automático antes de limitar a 11 dígitos */
+function semDDI(s){ const d=(s||'').replace(/\D/g,''); return (d.length>11 && d.startsWith('55') ? d.slice(2) : d).slice(0,11); }
 const tel = document.getElementById('telefone');
 tel.addEventListener('input', () => {
-  let v = tel.value.replace(/\D/g,'').slice(0,11);
+  let v = semDDI(tel.value);
   if(v.length > 6){
     tel.value = v.length > 10
       ? `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`

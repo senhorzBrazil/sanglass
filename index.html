@@ -572,13 +572,15 @@
         phone: true,
         placeholder: '(DDD) 9 0000-0000',
         onSubmit: async (v) => {
-          const digits = phoneDigits(v);
+          let digits = phoneDigits(v);
+          // preenchimento automático já traz o +55: não repetir
+          if (country.value === '55' && digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
           if (digits.length < 8) {
             await botSay('Hmm, esse número parece incompleto. Pode conferir o DDD + número? 📞', 650);
             return;
           }
           data.telefone = '+' + country.value + digits;
-          addUser('+' + country.value + ' ' + v);
+          addUser('+' + country.value + ' ' + (digits === phoneDigits(v) ? v : digits));
           hideInputs();
           await botSay('Anotado! ✅', 600);
           await askEmail();
