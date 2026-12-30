@@ -47,7 +47,8 @@ module.exports = async function handler(req, res) {
   const nome = texto(corpo.nome, 80);
   const telefone = texto(corpo.telefone, 20);
   const perfil = texto(corpo.perfil, 60);
-  const empresa = texto(corpo.empresa, 100);
+  const vendedor = texto(corpo.vendedor, 100);
+  const empresa = texto(corpo.empresa, 100); /* páginas ainda abertas com o campo antigo */
   const solucao = texto(corpo.solucao, 60);
   const digitos = telefone.replace(/\D/g, '').length;
 
@@ -68,6 +69,7 @@ module.exports = async function handler(req, res) {
     observacoes: [
       'Perfil: ' + perfil,
       'Interesse: ' + (solucao || 'não informado'),
+      vendedor && 'Vendedor(a): ' + vendedor,
       empresa && 'Empresa: ' + empresa,
     ].filter(Boolean).join(' | '),
     page_url: 'https://' + req.headers.host + '/lp/stand-presencial/',

@@ -185,8 +185,8 @@ main.stage { background-color: #06122c;
           <p id="tile-dica" class="mt-2 text-center text-xs text-muted-foreground">Toque para escolher</p>
         </fieldset>
         <div>
-          <label class="text-sm font-semibold" for="empresa">Empresa</label>
-          <input id="empresa" name="empresa" class="field" maxlength="100" placeholder="Opcional">
+          <label class="text-sm font-semibold" for="vendedor">Vendedor(a)</label>
+          <input id="vendedor" name="vendedor" class="field" maxlength="100" placeholder="Opcional" autocomplete="off">
         </div>
         <p id="msg-erro" class="hidden text-sm font-semibold text-red-600">Preencha nome, WhatsApp e perfil.</p>
         <button id="btn-enviar" type="submit" class="btn-enviar w-full cursor-pointer rounded-lg px-6 py-4 text-base font-semibold text-accent-foreground transition-all hover:brightness-110 disabled:opacity-60">Enviar meu contato →</button>
@@ -339,7 +339,7 @@ form.addEventListener('submit',function(e){
   var payload=Object.assign({
     nome:nome,
     telefone:form.telefone.value.trim(),
-    empresa:form.empresa.value.trim(),
+    vendedor:form.vendedor.value.trim(),
     perfil:form.perfil.value,
     solucao:form.solucao.value,
     envio_id:envioId
